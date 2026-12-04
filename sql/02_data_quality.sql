@@ -1,3 +1,4 @@
+DESCRIBE loans;
 SELECT
     'id' AS column_name,
     COUNT(*) FILTER (WHERE id IS NULL) AS missing_count,
