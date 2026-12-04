@@ -1,28 +1,48 @@
 
 import duckdb
 
+# Connect to DuckDB database
 con = duckdb.connect("loan_portfolio.duckdb")
 
-with open("sql/01_data_exploration.sql", "r") as file:
-    sql_script = file.read()
+# SQL file to execute
+sql_file = "sql/05_data_quality_summary.sql"
 
-# Execute and display every SQL statement separately
-statements = [
-    statement.strip()
-    for statement in sql_script.split(";")
-    if statement.strip()
-]
+try:
+    with open(sql_file, "r") as file:
+        sql_script = file.read()
 
-for i, statement in enumerate(statements, start=1):
-    print(f"\n{'=' * 60}")
-    print(f"QUERY {i}")
-    print("=" * 60)
+    # Split SQL script into individual statements
+    statements = [
+        statement.strip()
+        for statement in sql_script.split(";")
+        if statement.strip()
+    ]
 
-    try:
-        result = con.execute(statement).df()
-        print(result.to_string(index=False))
-    except Exception as error:
-        print("ERROR:", error)
-        break
+    # Execute each SQL statement separately
+    for i, statement in enumerate(statements, start=1):
 
-con.close()
+        print(f"\n{'=' * 60}")
+        print(f"QUERY {i}")
+        print("=" * 60)
+
+        
+
+        try:
+            result = con.execute(statement)
+
+            # Display output only if the statement returns rows
+            if result is not None and result.description is not None:
+                df = result.df()
+                print("\nRESULT:")
+                print(df.to_string(index=False))
+            else:
+                print("\nStatement executed successfully. No result set.")
+
+        except Exception as error:
+            print("\nERROR:", error)
+            break
+
+finally:
+    # Always close the database connection
+    con.close()
+    print("\nDatabase connection closed.")
