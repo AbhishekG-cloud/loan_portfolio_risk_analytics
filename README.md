@@ -180,3 +180,74 @@ Ensure that the DuckDB database and dataset are available in their configured pr
 **Day 2 — Data Quality, Cleaning and Deduplication:** SQL analysis and outcome classification completed; final financial validation and documentation verification pending.
 
 Further analytical modules will be developed in subsequent project stages.
+## Vintage Analysis
+
+### Objective
+
+Vintage analysis examines the performance of loans originated during different periods.
+
+For this project, loans are grouped into calendar-quarter origination cohorts using their issue dates.
+
+The analysis evaluates whether observed completed-loan default rates differ across origination quarters.
+
+### Methodology
+
+**Cohort construction**
+
+The `issue_d` column is used to derive origination years and quarters.
+
+Each loan is assigned a vintage identifier, such as `2009-Q1`.
+
+**Outcome classification**
+
+The analysis uses the standardized `outcome_category` established during data preparation.
+
+- Default: Charged Off and Default.
+- Fully Paid: Successfully repaid.
+- Active: Current loans.
+- Other / Unresolved: Other recorded statuses.
+
+**Default-rate calculation**
+
+The completed-loan default rate is:
+
+Default Rate = Defaults / (Defaults + Fully Paid) × 100
+
+Active and unresolved loans are excluded from the denominator.
+
+### SQL Concepts Used
+
+- Date parsing and date extraction.
+- Conditional aggregation.
+- GROUP BY.
+- Common Table Expressions (CTEs).
+- NULLIF for division-by-zero protection.
+- Window functions.
+- DENSE_RANK for vintage ranking.
+- Cumulative window aggregation.
+- Data reconciliation and validation.
+
+### Results
+
+The overall completed-loan default-rate baseline established during Day 2 was 14.59%.
+
+Quarterly vintage-level findings are documented in `docs/findings.md` and populated from actual SQL execution results.
+
+### Important Limitations
+
+The dataset contains one final loan-level outcome per record rather than repeated monthly performance observations.
+
+Therefore:
+
+- Genuine MOB-based cumulative default curves cannot be constructed.
+- Monthly delinquency roll-rate analysis is unavailable.
+- Default event timing cannot be reliably determined.
+- Recent vintages may have more incomplete observation periods.
+
+Vintage default-rate differences should therefore be interpreted cautiously, particularly when cohort sizes and loan ages differ.
+
+### Conclusion
+
+The analysis provides a descriptive comparison of historical loan performance across origination quarters.
+
+It demonstrates the use of SQL-based cohort construction, conditional aggregation, window functions and analytical validation without making unsupported assumptions about loan performance over time.
