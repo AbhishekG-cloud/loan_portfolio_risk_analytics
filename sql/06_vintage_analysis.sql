@@ -334,3 +334,4 @@ WHERE
         completed > 0
         AND 100.0 * defaults / completed > 100
     );
+
