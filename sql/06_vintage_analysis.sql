@@ -1,6 +1,3 @@
--- ============================================================
--- DAY 3: VINTAGE ANALYSIS
--- ============================================================
 
 -- TASK 1: ORIGINATION COHORT CONSTRUCTION
 
@@ -25,6 +22,13 @@ vintage_data AS (
 SELECT *
 FROM vintage_data;
 
+CREATE OR REPLACE TABLE main AS
+
+SELECT
+    *,
+    origination_year,
+    origination_quarter
+FROM quarter_data;
 
 -- TASK 2: VINTAGE LOAN DISTRIBUTION
 
