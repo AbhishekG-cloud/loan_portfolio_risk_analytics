@@ -3,7 +3,7 @@ import duckdb
 
 # Connect to DuckDB database
 con = duckdb.connect("loan_portfolio.duckdb")
-## check.sql sql/06_vintage_analysis.sql
+## check.sql sql/06_vintage_analysis.sql,check.sql
 # SQL file to execute
 sql_file = "check.sql"
 
